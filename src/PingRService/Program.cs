@@ -25,6 +25,13 @@ public static class Program
     private static Version ServiceVersion => ServiceAssemblyName?.Version ?? new Version();
 
     /// <summary>
+    /// Gets the directory the executable lives in. This is deliberately not the current working directory, which
+    /// is the system directory when the service is started as a Windows service, so that the settings files next
+    /// to the executable are found in every hosting scenario.
+    /// </summary>
+    private static string CurrentLocation => Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
+
+    /// <summary>
     /// Gets or sets the PingR service configuration.
     /// </summary>
     private static PingRConfiguration Configuration { get; set; } = new();
@@ -65,8 +72,7 @@ public static class Program
         try
         {
             Log.Information("Starting {ServiceName}, Version {Version}", ServiceName, ServiceVersion);
-            var currentLocation = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-            await CreateHostBuilder(args, currentLocation!).Build().RunAsync();
+            await CreateHostBuilder(args, CurrentLocation).Build().RunAsync();
         }
         catch(Exception exc)
         {
@@ -111,13 +117,14 @@ public static class Program
     private static void ReadConfiguration()
     {
         var configurationBuilder = new ConfigurationBuilder();
+        configurationBuilder.SetBasePath(CurrentLocation);
         configurationBuilder.AddJsonFile("appsettings.json", false, true);
 
         if (!string.IsNullOrWhiteSpace(EnvironmentName))
         {
             var appsettingsFileName = $"appsettings.{EnvironmentName}.json";
 
-            if (File.Exists(appsettingsFileName))
+            if (File.Exists(Path.Combine(CurrentLocation, appsettingsFileName)))
             {
                 configurationBuilder.AddJsonFile(appsettingsFileName, false, true);
             }
@@ -137,7 +144,9 @@ public static class Program
     /// </summary>
     private static void SetupLogging()
     {
-        const string customTemplate = "{Timestamp:dd.MM.yy HH:mm:ss.fff}\t[{Level:u3}]\t{Type}\t{Id}\t{Message}{NewLine}{Exception}";
+        // The logger type is the property that LoggerConfig enriches the events with, the template has to name it
+        // exactly like that, otherwise the column stays empty for every single line.
+        const string customTemplate = "{Timestamp:dd.MM.yy HH:mm:ss.fff}\t[{Level:u3}]\t{LoggerType}\t{Message}{NewLine}{Exception}";
 
         var loggerConfiguration = new LoggerConfiguration()
             .Enrich.FromLogContext()
