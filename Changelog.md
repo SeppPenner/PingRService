@@ -1,5 +1,6 @@
 # Change history
 
+* **Version 1.0.7.0 (2026-08-15)** : Updated NuGet packages, moved to Net 10.0, added tests, fixed the empty logger type column and the settings path when hosted as a service, removed the development settings from the publish output.
 * **Version 1.0.6.0 (2025-01-09)** : Updated Nuget packages, added audit mode, moved to Net9.0.
 * **Version 1.0.5.0 (2024-04-04)** : Moved to Net8.0 dockerfiles.
 * **Version 1.0.4.0 (2024-01-04)** : Updated nuget packages, moved to Net 8.0.
