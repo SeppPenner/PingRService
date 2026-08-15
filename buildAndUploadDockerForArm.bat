@@ -1,4 +1,5 @@
 cd src\PingRService
+if exist publish rmdir /s /q publish
 dotnet publish -c Release --output publish/ -r linux-arm --no-self-contained
 docker build --tag sepppenner/pingrservice-arm:1.0.7 -f Dockerfile.armv7 .
 docker login -u sepppenner -p "%DOCKERHUB_CLI_TOKEN%"
