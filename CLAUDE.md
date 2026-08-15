@@ -215,6 +215,11 @@ has to exist **before** anything is built. Order as used for 1.0.6:
 7. Commit the archive under `Published/<version>/`.
 8. Push the commits and the tag.
 
+Two things about running the scripts in this environment: `NoDefaultCurrentDirectoryInExePath` is
+set, so cmd does not find a batch file in the current directory, it has to be called as
+`cmd /c "call .\buildForWindows.bat"`. And a `docker run ... ls /app` through the bash tool has its
+path rewritten by MSYS into `C:/Program Files/Git/app`, so inspect images from PowerShell.
+
 The version in `Changelog.md` has four parts (`1.0.7.0`), the tag has three (`1.0.7`), the Docker
 tag has three as well. Check the result: the executable inside the archive has to report
 `FileVersion 1.0.7.0` and a `ProductVersion` without a prerelease suffix. A `ProductVersion` like
