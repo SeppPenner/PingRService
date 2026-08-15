@@ -34,3 +34,5 @@ private-packages/
 InstallFiles.wxs
 node_modules/
 package-lock.json
+#Ignore the publish output of the build scripts (Published/ with the release archives stays tracked)
+[Pp]ublish/

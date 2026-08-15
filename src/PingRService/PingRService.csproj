@@ -12,6 +12,12 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <!-- The development settings are meant for local debugging only, they must never end up in a publish output,
+             a Docker image or a release archive. The web SDK picks up every *.json file as content by default. -->
+        <Content Update="appsettings.Development.json" CopyToPublishDirectory="Never" />
+    </ItemGroup>
+
+    <ItemGroup>
         <PackageReference Include="GitVersion.MsBuild" Version="6.1.0">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
