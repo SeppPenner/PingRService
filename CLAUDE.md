@@ -68,7 +68,7 @@ dotnet build src/PingRService.sln -c Release
 dotnet test src/PingRService.sln -c Release
 ```
 
-- Single target framework `net10.0` in both projects, no multi-targeting. Nothing in the code is
+- Single target framework `net11.0` in both projects, no multi-targeting. Nothing in the code is
   Windows specific, the service runs as a Windows service and under systemd alike.
 - All build properties live directly in the two `.csproj` files and are duplicated there. There is
   **no** `Directory.Build.props` in this repository.
